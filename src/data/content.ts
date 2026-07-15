@@ -1,8 +1,11 @@
+const asset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+
 export const site = {
   name: 'Forge & Field',
   wordmark: 'FORGE & FIELD',
-  logoMark: '/brand/forge-and-field-logo-mark.svg',
-  logoPrimary: '/brand/forge-and-field-logo-primary.svg',
+  logoMark: asset('brand/forge-and-field-logo-mark.svg'),
+  logoPrimary: asset('brand/forge-and-field-logo-primary.svg'),
   email: 'weareforgeandfield@gmail.com',
   phones: [
     { display: '+91 99450 68803', href: 'tel:+919945068803' },
@@ -67,8 +70,8 @@ export const caseStudies = [
       'Built and delivered fintech systems for Crederelink — and we continue to maintain and evolve them as a long-term partner.',
     href: 'https://crederelinkfintech.com',
     weight: 'standard' as const,
-    logo: '/work/crederelink/logo-mark.png',
-    favicon: '/work/crederelink/favicon.png',
+    logo: asset('work/crederelink/logo-mark.png'),
+    favicon: asset('work/crederelink/favicon.png'),
   },
   {
     id: 'raise-cortex',
@@ -78,8 +81,8 @@ export const caseStudies = [
       'Built and delivered Cortex, an inventory and warehouse management system under pharma-grade (21 CFR Part 11) requirements — maintained ongoing as a long-term client.',
     href: 'https://raiselabequip.com/',
     weight: 'featured' as const,
-    logo: '/work/raise/logo.png',
-    favicon: '/work/raise/favicon.png',
+    logo: asset('work/raise/logo.png'),
+    favicon: asset('work/raise/favicon.png'),
   },
 ] as const
 

@@ -47,6 +47,9 @@ Current Client Work cards use logos/favicons under `public/work/`:
 - Instagram / LinkedIn are placeholders until accounts exist — do not invent URLs
 - Test scroll pin sequence on a real phone
 
-## Deploy
+## Hosting
 
-Vercel: connect this repo and deploy the Vite build (`npm run build` → `dist/`).
+- **Vercel (primary):** https://forge-and-field.vercel.app
+- **GitHub Pages:** https://ranjith12022004.github.io/forge-and-field/
+
+GitHub Pages builds on every push to `main` via `.github/workflows/deploy-pages.yml` (`GITHUB_PAGES=true` sets Vite `base` to `/forge-and-field/`). Vercel continues to deploy at site root.
