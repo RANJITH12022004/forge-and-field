@@ -1,0 +1,15 @@
+﻿{
+  "project": "Forge & Field Cinematic Studio",
+  "stitchProjectId": "6041176124864002454",
+  "stitchProjectName": "projects/6041176124864002454",
+  "screens": [
+    {
+      "id": "ebd3f85041674515ac73a8bbd4235745",
+      "name": "projects/6041176124864002454/screens/ebd3f85041674515ac73a8bbd4235745",
+      "title": "Forge & Field | Engineered Precision",
+      "deviceType": "DESKTOP"
+    }
+  ],
+  "designSystem": "Kinetic Industrialism",
+  "importedAt": "2026-07-15"
+}

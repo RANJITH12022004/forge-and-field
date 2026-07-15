@@ -1,0 +1,17 @@
+<svg width="520" height="140" viewBox="0 0 520 140" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <!-- Mark: two angular strikes crossing (forge) over a horizon line (field) -->
+  <g transform="translate(28, 20)">
+    <!-- horizon line -->
+    <rect x="0" y="72" width="96" height="4" fill="#FFFFFF"/>
+    <!-- forge strike, angular red bar -->
+    <polygon points="10,70 54,4 68,4 24,70" fill="#E10600"/>
+    <!-- counter strike, thinner white bar -->
+    <polygon points="46,70 78,20 88,20 56,70" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="156" y="66" font-family="Hanken Grotesk, Helvetica Neue, Arial, sans-serif" font-weight="700"
+        font-size="34" letter-spacing="2" fill="#FFFFFF">FORGE</text>
+  <text x="156" y="102" font-family="Hanken Grotesk, Helvetica Neue, Arial, sans-serif" font-weight="300"
+        font-size="20" letter-spacing="4" fill="#E10600">&amp; FIELD</text>
+</svg>

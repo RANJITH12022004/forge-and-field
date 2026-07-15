@@ -1,0 +1,7 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <g transform="translate(52, 46)">
+    <rect x="0" y="100" width="96" height="6" fill="#FFFFFF"/>
+    <polygon points="10,96 60,4 78,4 28,96" fill="#E10600"/>
+    <polygon points="50,96 86,26 98,26 62,96" fill="#FFFFFF"/>
+  </g>
+</svg>

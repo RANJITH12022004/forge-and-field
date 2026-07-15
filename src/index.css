@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-obsidian: #0a0a0a;
+  --color-racing-red: #e10600;
+  --color-pure-white: #ffffff;
+
+  --spacing-unit: 8px;
+  --spacing-gutter: 32px;
+  --spacing-margin-mobile: 24px;
+  --spacing-margin-desktop: 80px;
+  --spacing-section-gap: 160px;
+
+  --font-display: 'Hanken Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --text-display-xl: 120px;
+  --text-display-xl--line-height: 110px;
+  --text-display-xl--letter-spacing: -0.05em;
+  --text-display-xl--font-weight: 800;
+
+  --text-display-lg: 80px;
+  --text-display-lg--line-height: 80px;
+  --text-display-lg--letter-spacing: -0.04em;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 48px;
+  --text-display-lg-mobile--line-height: 52px;
+  --text-display-lg-mobile--letter-spacing: -0.03em;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-bold: 56px;
+  --text-headline-bold--line-height: 60px;
+  --text-headline-bold--letter-spacing: -0.02em;
+  --text-headline-bold--font-weight: 700;
+
+  --text-headline-thin: 56px;
+  --text-headline-thin--line-height: 60px;
+  --text-headline-thin--letter-spacing: -0.02em;
+  --text-headline-thin--font-weight: 100;
+
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 32px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-mono: 12px;
+  --text-label-mono--line-height: 16px;
+  --text-label-mono--letter-spacing: 0.1em;
+  --text-label-mono--font-weight: 500;
+
+  --radius-none: 0px;
+}
+
+@layer base {
+  * {
+    border-radius: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-obsidian);
+    color: var(--color-pure-white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-racing-red);
+    color: var(--color-pure-white);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-mono-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-mono);
+    line-height: var(--text-label-mono--line-height);
+    letter-spacing: var(--text-label-mono--letter-spacing);
+    font-weight: var(--text-label-mono--font-weight);
+    text-transform: uppercase;
+  }
+
+  .diagonal-cut {
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+  }
+
+  .diagonal-cut-reverse {
+    clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .px-site {
+    padding-inline: var(--spacing-margin-mobile);
+  }
+
+  @media (min-width: 768px) {
+    .px-site {
+      padding-inline: var(--spacing-margin-desktop);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

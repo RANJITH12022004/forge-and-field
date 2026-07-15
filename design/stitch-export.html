@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FORGE &amp; FIELD | Engineering Uncompromised</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100;0,400;0,700;0,800;0,900;1,100&amp;family=Inter:wght@400;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary-fixed": "#ffdad4",
+              "outline-variant": "#5e3f3a",
+              "pure-white": "#FFFFFF",
+              "secondary-fixed": "#e2e2e2",
+              "primary-container": "#e10600",
+              "on-primary-fixed-variant": "#930300",
+              "tertiary-fixed-dim": "#b4c5ff",
+              "surface-container-low": "#1c1b1b",
+              "on-tertiary-container": "#f4f4ff",
+              "primary-fixed-dim": "#ffb4a8",
+              "surface-container-highest": "#353534",
+              "on-primary-fixed": "#410100",
+              "on-surface": "#e5e2e1",
+              "on-tertiary": "#002a77",
+              "on-tertiary-fixed": "#00174a",
+              "outline": "#af8781",
+              "tertiary": "#b4c5ff",
+              "surface-dim": "#131313",
+              "secondary-fixed-dim": "#c6c6c7",
+              "error-container": "#93000a",
+              "primary": "#ffb4a8",
+              "tertiary-fixed": "#dbe1ff",
+              "inverse-primary": "#c00500",
+              "tertiary-container": "#0163ff",
+              "surface-container-high": "#2a2a2a",
+              "on-primary": "#680200",
+              "surface-variant": "#353534",
+              "graphite": "#1A1A1A",
+              "surface-tint": "#ffb4a8",
+              "on-error-container": "#ffdad6",
+              "on-secondary-fixed": "#1a1c1c",
+              "inverse-surface": "#e5e2e1",
+              "on-tertiary-fixed-variant": "#003ea7",
+              "obsidian": "#0A0A0A",
+              "inverse-on-surface": "#313030",
+              "surface": "#131313",
+              "on-surface-variant": "#e9bcb5",
+              "surface-container": "#201f1f",
+              "background": "#131313",
+              "on-secondary-container": "#b4b5b5",
+              "secondary": "#c6c6c7",
+              "on-primary-container": "#fff2f0",
+              "surface-bright": "#3a3939",
+              "on-error": "#690005",
+              "secondary-container": "#454747",
+              "surface-container-lowest": "#0e0e0e",
+              "error": "#ffb4ab",
+              "on-background": "#e5e2e1",
+              "on-secondary": "#2f3131",
+              "racing-red": "#E10600",
+              "on-secondary-fixed-variant": "#454747"
+            },
+            "spacing": {
+              "unit": "8px",
+              "gutter": "32px",
+              "margin-mobile": "24px",
+              "section-gap": "160px",
+              "margin-desktop": "80px"
+            },
+            "fontFamily": {
+              "display-xl": ["Hanken Grotesk"],
+              "body-lg": ["Inter"],
+              "headline-thin": ["Hanken Grotesk"],
+              "display-lg-mobile": ["Hanken Grotesk"],
+              "display-lg": ["Hanken Grotesk"],
+              "label-mono": ["JetBrains Mono"],
+              "headline-bold": ["Hanken Grotesk"],
+              "body-sm": ["Inter"]
+            },
+            "fontSize": {
+              "display-xl": ["120px", { "lineHeight": "110px", "letterSpacing": "-0.05em", "fontWeight": "800" }],
+              "body-lg": ["20px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400" }],
+              "headline-thin": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "100" }],
+              "display-lg-mobile": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+              "display-lg": ["80px", { "lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+              "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }],
+              "headline-bold": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+              "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+      body {
+        background-color: #0A0A0A;
+        color: #FFFFFF;
+        overflow-x: hidden;
+      }
+      .magnetic-hover {
+        transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .reveal-on-scroll.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .perspective-container {
+        perspective: 1000px;
+      }
+      .tilt-card {
+        transform-style: preserve-3d;
+        transition: transform 0.15s ease-out;
+      }
+      .diagonal-cut {
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+      }
+      .diagonal-cut-reverse {
+        clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+      }
+      @media (max-width: 768px) {
+        .tilt-card {
+          transform: none !important;
+        }
+      }
+    </style>
+</head>
+<body class="antialiased selection:bg-racing-red selection:text-pure-white">
+<!-- Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-obsidian/80 backdrop-blur-md border-b border-pure-white/10 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-unit h-20">
+<div class="font-display-lg text-[24px] md:text-display-lg font-extrabold text-pure-white tracking-tighter">FORGE &amp; FIELD</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-label-mono text-label-mono uppercase tracking-widest text-racing-red font-bold transition-colors duration-300" href="#">WORK</a>
+<a class="font-label-mono text-label-mono uppercase tracking-widest text-pure-white/60 hover:text-racing-red transition-colors duration-300" href="#">SERVICES</a>
+<a class="font-label-mono text-label-mono uppercase tracking-widest text-pure-white/60 hover:text-racing-red transition-colors duration-300" href="#">LABS</a>
+<a class="font-label-mono text-label-mono uppercase tracking-widest text-pure-white/60 hover:text-racing-red transition-colors duration-300" href="#">ABOUT</a>
+</div>
+<button class="magnetic-hover bg-racing-red text-pure-white px-6 py-2 font-label-mono text-label-mono uppercase tracking-widest font-bold hover:scale-105 transition-all">START PROJECT</button>
+</nav>
+<!-- Section 1: Hero -->
+<header class="relative min-h-screen w-full flex flex-col justify-center items-start px-margin-mobile md:px-margin-desktop bg-obsidian overflow-hidden">
+<div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+<div class="absolute -top-1/4 -right-1/4 w-[70vw] h-[70vw] rounded-full bg-racing-red/10 blur-[120px]"></div>
+<div class="absolute bottom-0 left-0 w-[40vw] h-[40vw] rounded-full bg-racing-red/5 blur-[100px]"></div>
+</div>
+<div class="relative z-10 max-w-6xl w-full" id="hero-content">
+<h1 class="font-display-xl text-[clamp(48px,12vw,120px)] leading-[0.9] flex flex-col">
+<span class="font-headline-thin text-pure-white">ENGINEERING.</span>
+<span class="text-racing-red font-black">UNCOMPROMISED.</span>
+</h1>
+<p class="font-body-lg text-pure-white/60 max-w-lg mt-8 reveal-on-scroll">
+                High-performance software solutions engineered for the technical elite. We transform industrial complexity into cinematic digital experiences.
+            </p>
+<div class="mt-12 group reveal-on-scroll">
+<button class="magnetic-hover border border-racing-red text-racing-red hover:bg-racing-red hover:text-pure-white px-10 py-5 font-label-mono text-[14px] uppercase tracking-[0.2em] transition-all duration-500 ease-out flex items-center gap-4">
+                    EXPLORE CAPABILITIES
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Scroll indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-pure-white/20">expand_more</span>
+</div>
+</header>
+<!-- Section 2: Statement -->
+<section class="w-full h-[614px] md:h-[819px] bg-racing-red flex items-center justify-center px-margin-mobile md:px-margin-desktop diagonal-cut relative z-20">
+<h2 class="font-display-xl text-center text-pure-white text-[clamp(32px,8vw,80px)] uppercase font-black tracking-tight leading-none reveal-on-scroll">
+            PRECISION IS THE ONLY METRIC THAT MATTERS.
+        </h2>
+</section>
+<!-- Section 3: What We Build -->
+<section class="relative bg-obsidian py-section-gap px-margin-mobile md:px-margin-desktop min-h-screen">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-4 sticky top-40 h-fit mb-16 md:mb-0">
+<h3 class="font-label-mono text-racing-red uppercase tracking-widest mb-4">CAPABILITIES</h3>
+<h4 class="font-headline-bold text-pure-white text-display-lg-mobile md:text-[56px] leading-tight">WHAT WE<br/>BUILD</h4>
+</div>
+<div class="md:col-span-8 flex flex-col gap-32">
+<!-- Service 01 -->
+<div class="reveal-on-scroll flex flex-col md:flex-row gap-8 group">
+<div class="font-display-lg text-pure-white/10 group-hover:text-racing-red transition-colors duration-500 leading-none">01</div>
+<div>
+<h5 class="font-headline-bold text-pure-white text-[32px] md:text-[48px] mb-6">Ordering &amp; Operations</h5>
+<p class="font-body-lg text-pure-white/40 max-w-xl">Complex logistics pipelines simplified through custom ERP integrations and real-time fulfillment monitoring systems.</p>
+<div class="mt-8 w-24 h-1 bg-racing-red/20 group-hover:w-full transition-all duration-700"></div>
+</div>
+</div>
+<!-- Service 02 -->
+<div class="reveal-on-scroll flex flex-col md:flex-row gap-8 group">
+<div class="font-display-lg text-pure-white/10 group-hover:text-racing-red transition-colors duration-500 leading-none">02</div>
+<div>
+<h5 class="font-headline-bold text-pure-white text-[32px] md:text-[48px] mb-6">Inventory &amp; Stock</h5>
+<p class="font-body-lg text-pure-white/40 max-w-xl">High-precision inventory management with predictive restocking algorithms and IoT sensor synchronization.</p>
+<div class="mt-8 w-24 h-1 bg-racing-red/20 group-hover:w-full transition-all duration-700"></div>
+</div>
+</div>
+<!-- Service 03 -->
+<div class="reveal-on-scroll flex flex-col md:flex-row gap-8 group">
+<div class="font-display-lg text-pure-white/10 group-hover:text-racing-red transition-colors duration-500 leading-none">03</div>
+<div>
+<h5 class="font-headline-bold text-pure-white text-[32px] md:text-[48px] mb-6">Dashboards &amp; Analytics</h5>
+<p class="font-body-lg text-pure-white/40 max-w-xl">Turning big data into strategic advantages through cinematic, real-time visualization of critical business KPIs.</p>
+<div class="mt-8 w-24 h-1 bg-racing-red/20 group-hover:w-full transition-all duration-700"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Client Work -->
+<section class="bg-obsidian py-section-gap px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+<h2 class="font-headline-bold text-pure-white text-display-lg-mobile md:text-display-lg leading-none">CLIENT<br/>PROJECTS</h2>
+<p class="font-label-mono text-pure-white/40 uppercase tracking-[0.2em] md:text-right">ENGINEERED SUCCESS STORIES</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter perspective-container">
+<!-- Project 1 -->
+<div class="tilt-card relative group cursor-pointer" data-tilt="">
+<div class="relative aspect-[4/5] overflow-hidden border border-pure-white/10 group-hover:border-racing-red transition-colors duration-500">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A futuristic fintech interface displayed on a high-end mobile device in a dark studio. The screen glows with intricate line charts, data nodes, and minimalist typography in deep blacks and vibrant reds. Soft atmospheric smoke swirls in the background, creating a high-performance industrial tech aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyM4Cns-dcymi8qZj2X4f6HPV8GGxxKbJQryY-mqfZHiFGFWZsMKi5mH8xdedUZWw6zV8DWF8kksg45RYsJh1V1Nzh-CQTzqIe8pvNum2cOkWzftPSU0E9agfEV0zv7PRLZjYu_nJwKA2QuYwDzz5iBgx8Qe8iwZe-q2P-eQRM65PSMiqFPQbrc2moDhSMfMlfhLtjTHKXXO4rGAW_BNz92-qTHjoAooaar3gt3rZkjwhqTOHu88AKYOoh8zPEsje5k9I1iUsiDEk')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-10 left-10">
+<span class="font-label-mono text-racing-red text-[10px] tracking-widest uppercase mb-2 block">FINTECH / INFRASTRUCTURE</span>
+<h6 class="font-headline-bold text-pure-white text-[32px] uppercase">Crederelink Fintech</h6>
+</div>
+<div class="absolute top-10 right-10 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-pure-white text-4xl">north_east</span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="tilt-card relative group cursor-pointer mt-16 md:mt-32" data-tilt="">
+<div class="relative aspect-[4/5] overflow-hidden border border-pure-white/10 group-hover:border-racing-red transition-colors duration-500">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Sophisticated lab equipment featuring metallic surfaces and precise mechanical arms, illuminated by sharp red laser lines in a sterile dark environment. The scene feels industrial and highly technical, blending Italian automotive precision with advanced software engineering aesthetics. Minimalist white text highlights technical components." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBX0YxLrtaOEsQAzogAJPzl2VuO_krycMxQWQOLY7xAGyn-ncYvg1-Qvksw8MplP4ykOrSqpVqjpgeqMV-rC5Wv3-JKwUlmZxs4PwjEKAjeU9HNFGi7WTsItA8vJ34zqMenX0N7bUsEhoNjHU41f4BEceMU3CM-1W9FBYYSiPUiJjAZyo9bNiDGOea7H5gIXyZuozjbrovd9aYuR4DGo8gA0W8IARwZ7zqgV2cZOGBaTYutb___M6Aj6AGq116HtjiPmXuL1mfsNis')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-10 left-10">
+<span class="font-label-mono text-racing-red text-[10px] tracking-widest uppercase mb-2 block">LABTECH / AUTOMATION</span>
+<h6 class="font-headline-bold text-pure-white text-[32px] uppercase">RAISE Lab Equipment / Cortex</h6>
+</div>
+<div class="absolute top-10 right-10 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-pure-white text-4xl">north_east</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Contact -->
+<section class="bg-racing-red w-full py-section-gap px-margin-mobile md:px-margin-desktop diagonal-cut-reverse relative z-30">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="font-display-xl text-pure-white text-[clamp(40px,10vw,100px)] leading-[0.9] font-black uppercase mb-12 reveal-on-scroll">
+                Tell us the problem.
+            </h2>
+<div class="flex flex-col md:flex-row justify-center gap-12 mb-16 font-display-lg text-pure-white reveal-on-scroll">
+<a class="hover:opacity-60 transition-opacity text-[32px] md:text-[48px] font-bold underline decoration-2 underline-offset-8" href="mailto:hello@forgefield.com">EMAIL</a>
+<a class="hover:opacity-60 transition-opacity text-[32px] md:text-[48px] font-bold underline decoration-2 underline-offset-8" href="tel:+1555000000">PHONE</a>
+</div>
+<button class="magnetic-hover bg-pure-white text-racing-red px-16 py-6 font-display-lg text-[24px] font-black uppercase hover:scale-105 transition-all shadow-2xl">
+                START PROJECT
+            </button>
+</div>
+</section>
+<!-- Section 6: Footer -->
+<footer class="bg-obsidian w-full py-section-gap px-margin-mobile md:px-margin-desktop border-t-[0.5px] border-pure-white">
+<div class="flex flex-col items-start w-full">
+<div class="w-full flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-12">
+<div class="font-display-lg text-display-lg-mobile md:text-display-lg text-pure-white font-black uppercase leading-none">
+                    FORGE<br/>&amp; FIELD
+                </div>
+<div class="flex flex-wrap gap-gutter">
+<a class="font-label-mono text-pure-white/40 hover:text-racing-red transition-all duration-300" href="#">INSTAGRAM</a>
+<a class="font-label-mono text-pure-white/40 hover:text-racing-red transition-all duration-300" href="#">LINKEDIN</a>
+<a class="font-label-mono text-pure-white/40 hover:text-racing-red transition-all duration-300" href="#">TWITTER</a>
+<a class="font-label-mono text-pure-white/40 hover:text-racing-red transition-all duration-300" href="#">CONTACT</a>
+</div>
+</div>
+<div class="font-label-mono text-pure-white/40 text-[10px] tracking-widest">
+                ©2026 FORGE &amp; FIELD. ENGINEERED PRECISION.
+            </div>
+</div>
+</footer>
+<script>
+        // Magnetic Button Effect
+        document.querySelectorAll('.magnetic-hover').forEach(button => {
+            button.addEventListener('mousemove', (e) => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                button.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px) scale(1.05)`;
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translate(0px, 0px) scale(1)';
+            });
+        });
+
+        // 3D Tilt Card Effect
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 768) return;
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10; // Max 10 degrees
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        });
+
+        // Scroll Reveal Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Parallax and Header Transform
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.getElementById('hero-content');
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.4}px) rotateX(${scrolled * 0.05}deg)`;
+                heroContent.style.opacity = 1 - (scrolled / 800);
+            }
+        });
+
+        // Spring easing micro-interactions for links
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                link.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+        });
+    </script>
+</body></html>
