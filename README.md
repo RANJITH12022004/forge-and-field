@@ -1,55 +1,27 @@
-# Forge & Field — Marketing Site
+# Forge & Field
 
-Single-page marketing site for Forge & Field (Bangalore / Hyderabad software & AI engineering studio).
+A responsive single-page marketing website for a software and AI engineering studio. The site combines a modular React layout with an industrial visual style and motion-driven navigation.
 
-## Stack
+## Implementation
 
-- React + Vite + TypeScript
-- Tailwind CSS v4 (Stitch “Kinetic Industrialism” tokens: Obsidian / Racing Red / Pure White)
-- GSAP + ScrollTrigger (pinned hero, statement, services)
-- Framer Motion (magnetic CTAs, card tilt)
+- Responsive hero, studio statement, service descriptions, project cards and contact section.
+- GSAP and ScrollTrigger for scroll sequences, with reduced-motion handling.
+- Framer Motion-assisted interactions, magnetic buttons and card tilt effects.
+- Design tokens and reference screens in `design/`, with content managed in `src/data/content.ts`.
 
-## Develop
+**Stack:** React, TypeScript, Vite, Tailwind CSS, GSAP, Framer Motion.
+
+## Development
 
 ```bash
-npm install
+npm ci
 npm run dev
-```
-
-```bash
+npm run lint
 npm run build
-npm run preview
 ```
 
-> Folder path contains `&`. If npm script shims fail in cmd.exe, use PowerShell or the scripts already call `node ./node_modules/...` directly.
+Use `npm run preview` to preview the production bundle.
 
-## Client brand assets
+Vite supports a root deployment or a GitHub Pages project subpath through `GITHUB_PAGES=true`. The repository includes a GitHub Pages build workflow and Vercel configuration.
 
-Current Client Work cards use logos/favicons under `public/work/`:
-
-- Crederelink: `public/work/crederelink/` (from `Assets/Crederelink assets`)
-- RAISE Lab Equipment: `public/work/raise/` (from `Assets/rle_logo.png`, plus cropped monogram favicon)
-
-**REPLACE WITH REAL SCREENSHOT/RENDER** when product UI assets are available — do not fill with stock imagery or AI-generated placeholder art.
-
-## Design source of truth
-
-- `design/DESIGN.md` — Stitch design system
-- `design/theme.json` — tokens
-- `design/stitch-export.html` — original Stitch HTML export
-- `PROJECT_RULES_website.md` — product/content guardrails
-
-## Launch checklist
-
-- Confirm Crederelink is comfortable being named publicly
-- Replace case-study image slots with real assets
-- Verify email and phone numbers are monitored
-- Instagram / LinkedIn are placeholders until accounts exist — do not invent URLs
-- Test scroll pin sequence on a real phone
-
-## Hosting
-
-- **Vercel (primary):** https://forge-and-field.vercel.app
-- **GitHub Pages:** https://ranjith12022004.github.io/forge-and-field/
-
-GitHub Pages builds on every push to `main` via `.github/workflows/deploy-pages.yml` (`GITHUB_PAGES=true` sets Vite `base` to `/forge-and-field/`). Vercel continues to deploy at site root.
+Before publishing, confirm case-study assets and client references are approved, verify contact links, and test the animation sequences on mobile devices.
